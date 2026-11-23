@@ -72,6 +72,26 @@
       outline: none;
       background: rgba(255, 255, 255, 0.08);
     }
+    /* Explicit dark styling for select and options to fix white-on-white text */
+    select,
+    select.glass-input {
+      color-scheme: dark !important;
+      background-color: #0c1a30 !important;
+      color: #ffffff !important;
+    }
+    select option,
+    select.glass-input option {
+      color-scheme: dark !important;
+      background-color: #0c1a30 !important;
+      color: #ffffff !important;
+      padding: 10px 14px;
+    }
+    select option:checked,
+    select option:hover,
+    select option:focus {
+      background-color: #f97316 !important;
+      color: #ffffff !important;
+    }
   </style>
 </head>
 <body class="bg-sliit-navy-dark text-slate-100 min-h-screen flex flex-col selection:bg-sliit-orange selection:text-white">
@@ -510,12 +530,12 @@
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Priority / Type</label>
-                <select id="noticePriority" class="glass-input w-full px-3 py-2 rounded-xl text-xs bg-slate-900 text-white">
-                  <option value="Urgent">🚨 Urgent</option>
-                  <option value="Admissions">🎓 Admissions</option>
-                  <option value="Event">🎉 Event</option>
-                  <option value="Exam">📝 Exam Schedule</option>
-                  <option value="General">📢 General</option>
+                <select id="noticePriority" class="glass-input w-full px-3 py-2 rounded-xl text-xs bg-slate-900 text-white" style="color-scheme: dark; background-color: #0c1a30; color: #ffffff;">
+                  <option value="Urgent" class="bg-[#0c1a30] text-white py-1" style="background-color: #0c1a30; color: #ffffff;">🚨 Urgent</option>
+                  <option value="Admissions" class="bg-[#0c1a30] text-white py-1" style="background-color: #0c1a30; color: #ffffff;">🎓 Admissions</option>
+                  <option value="Event" class="bg-[#0c1a30] text-white py-1" style="background-color: #0c1a30; color: #ffffff;">🎉 Event</option>
+                  <option value="Exam" class="bg-[#0c1a30] text-white py-1" style="background-color: #0c1a30; color: #ffffff;">📝 Exam Schedule</option>
+                  <option value="General" class="bg-[#0c1a30] text-white py-1" style="background-color: #0c1a30; color: #ffffff;">📢 General</option>
                 </select>
               </div>
 
@@ -672,12 +692,12 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Academic Stream</label>
-            <select id="courseStream" class="glass-input w-full px-3 py-2.5 rounded-xl text-xs bg-slate-900 text-white">
-              <option value="IT">Information Technology &amp; AI</option>
-              <option value="Business">Business &amp; Management</option>
-              <option value="Cyber">Cyber Security &amp; Networks</option>
-              <option value="FinTech">FinTech &amp; Banking</option>
-              <option value="Education">Education &amp; Psychology</option>
+            <select id="courseStream" class="glass-input w-full px-3 py-2.5 rounded-xl text-xs bg-slate-900 text-white" style="color-scheme: dark; background-color: #0c1a30; color: #ffffff;">
+              <option value="IT" class="bg-[#0c1a30] text-white py-1" style="background-color: #0c1a30; color: #ffffff;">Information Technology &amp; AI</option>
+              <option value="Business" class="bg-[#0c1a30] text-white py-1" style="background-color: #0c1a30; color: #ffffff;">Business &amp; Management</option>
+              <option value="Cyber" class="bg-[#0c1a30] text-white py-1" style="background-color: #0c1a30; color: #ffffff;">Cyber Security &amp; Networks</option>
+              <option value="FinTech" class="bg-[#0c1a30] text-white py-1" style="background-color: #0c1a30; color: #ffffff;">FinTech &amp; Banking</option>
+              <option value="Education" class="bg-[#0c1a30] text-white py-1" style="background-color: #0c1a30; color: #ffffff;">Education &amp; Psychology</option>
             </select>
           </div>
 
@@ -1285,3 +1305,4 @@
   </script>
 </body>
 </html>
+
