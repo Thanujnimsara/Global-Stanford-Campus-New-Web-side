@@ -35,12 +35,18 @@ export default function BranchesPage() {
     {
       city: "Kandy Regional Campus",
       province: "Central Province",
-      address: "Kandy City Center Commercial Area, Kandy, Sri Lanka",
+      address: "No. 483 B, 1st Floor, William Gopallawa Mw, Kandy",
       phone: "0812 121 821",
-      mobile: "0744 124 773",
+      mobile: "0744 124 765",
+      whatsapp: "94744124765",
       email: "kandy@globalstanfordcampus.com",
       hours: "Tuesday – Sunday: 8:30 AM – 5:00 PM",
       features: "Smart Classrooms, Student Counselling Centre, Weekend Batch Lecture Halls",
+      phones: [
+        { label: "Land", number: "0812 121 821" },
+        { label: "Call center", number: "0744 124 765" },
+        { label: "Diploma", number: "0744 124 773" },
+      ],
     },
     {
       city: "Matara Regional Campus",

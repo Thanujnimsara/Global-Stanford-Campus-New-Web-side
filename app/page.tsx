@@ -231,7 +231,7 @@ export default function HomePage() {
 
   const campuses: CampusItem[] = [
     { city: "Kelaniya", type: "Main Campus & Head Office", phone: "0117 173 030", mobile: "0744 124 772", addr: "No 255, 3rd Floor, Kandy Road, Dalugama" },
-    { city: "Kandy", type: "Regional Centre (Central)", phone: "0812 121 821", mobile: "0744 124 773", addr: "Kandy City Center Area, Kandy" },
+    { city: "Kandy", type: "Regional Centre (Central)", phone: "0812 121 821", mobile: "0744 124 765", diploma: "0744 124 773", addr: "No. 483 B, 1st Floor, William Gopallawa Mw, Kandy" },
     { city: "Matara", type: "Regional Centre (Southern)", phone: "041 765 5556", mobile: "0744 124 780", addr: "312/A/1/2, 2nd Floor, Wickramasinghe Building, Nupe, Matara" },
     { city: "Badulla", type: "Regional Centre (Uva)", phone: "055 405 3030", mobile: "077 462 3123", diploma: "0744 124 771", addr: "No. 18/1, 1st Floor, Bank Road, Badulla" },
     { city: "Ampara", type: "Regional Centre (Eastern)", phone: "0744 124 774", mobile: "0744 124 774", addr: "Main Street, Ampara" },
