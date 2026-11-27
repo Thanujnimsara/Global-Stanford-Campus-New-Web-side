@@ -59,12 +59,12 @@ export default function Navbar() {
             </a>
             <span className="text-white/20">|</span>
             <a
-              href="https://wa.me/94741623123"
+              href="https://wa.me/94742623123"
               target="_blank"
               rel="noreferrer"
               className="text-emerald-400 font-semibold hover:text-emerald-300 transition-colors flex items-center gap-1 whitespace-nowrap"
             >
-              <span>WhatsApp: +94 74 162 3123</span>
+              <span>WhatsApp: 074 262 3123</span>
             </a>
             <span className="text-white/20">|</span>
             <Link

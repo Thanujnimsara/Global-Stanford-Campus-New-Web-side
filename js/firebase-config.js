@@ -131,8 +131,8 @@ export const defaultCampusData = {
   info: {
     campusName: "Global Stanford Campus",
     tagline: "Premier Higher Educational Institute in Sri Lanka • UGC Recognised Pathways",
-    hotline: "+94 11 445 5155",
-    whatsapp: "+94 77 462 3123",
+    hotline: "0117 173 030 / 0744 124 772",
+    whatsapp: "074 262 3123",
     email: "info@globalstanfordcampus.com",
     address: "No 255, 3rd Floor, Kandy Road, Dalugama, Kelaniya, Sri Lanka",
     bannerTitle: "Shape Your Future with World-Class Higher Education",
@@ -231,3 +231,4 @@ export const defaultCampusData = {
     }
   ]
 };
+

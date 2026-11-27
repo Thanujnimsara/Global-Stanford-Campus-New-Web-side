@@ -114,14 +114,14 @@ export default function FloatingContact() {
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 Admissions Online
               </div>
-              <div className="font-bold text-white text-xs tracking-wide">+94 74 162 3123</div>
+              <div className="font-bold text-white text-xs tracking-wide">074 262 3123</div>
             </div>
             <div className="w-2 h-2 bg-slate-900/95 rotate-45 -ml-1 border-t border-r border-white/15"></div>
           </div>
         )}
 
         <a
-          href="https://wa.me/94741623123?text=Hello%20Global%20Stanford%20Campus%2C%20I%20would%20like%20to%20inquire%20about%20admissions."
+          href="https://wa.me/94742623123?text=Hello%20Global%20Stanford%20Campus%2C%20I%20would%20like%20to%20inquire%20about%20admissions."
           target="_blank"
           rel="noreferrer"
           onMouseEnter={() => setShowWaTooltip(true)}
