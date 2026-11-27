@@ -2,8 +2,26 @@ import React from "react";
 import Link from "next/link";
 import { MapPin, Phone, Clock, ArrowRight, Building, Mail } from "lucide-react";
 
+interface BranchPhone {
+  label: string;
+  number: string;
+}
+
+interface Branch {
+  city: string;
+  province: string;
+  address: string;
+  phone: string;
+  mobile: string;
+  email: string;
+  hours: string;
+  features: string;
+  whatsapp?: string;
+  phones?: BranchPhone[];
+}
+
 export default function BranchesPage() {
-  const branches = [
+  const branches: Branch[] = [
     {
       city: "Kelaniya (Head Office & Main Campus)",
       province: "Western Province",
@@ -37,12 +55,18 @@ export default function BranchesPage() {
     {
       city: "Badulla Regional Campus",
       province: "Uva Province",
-      address: "Lower King Street, Badulla, Sri Lanka",
-      phone: "0744 124 771",
-      mobile: "0744 124 771",
+      address: "No. 18/1, 1st Floor, Bank Road, Badulla",
+      phone: "055 405 3030",
+      mobile: "077 462 3123",
+      whatsapp: "94774623123",
       email: "badulla@globalstanfordcampus.com",
       hours: "Wednesday – Sunday: 8:30 AM – 5:00 PM",
       features: "Regional Learning Pod, Digital Lab, Teacher Education Wing",
+      phones: [
+        { label: "Land", number: "055 405 3030" },
+        { label: "Call center", number: "077 462 3123" },
+        { label: "Diploma", number: "0744 124 771" },
+      ],
     },
     {
       city: "Ampara Regional Campus",
@@ -112,14 +136,25 @@ export default function BranchesPage() {
                     <MapPin className="w-4 h-4 text-sliit-orange shrink-0 mt-0.5" />
                     <span>{b.address}</span>
                   </p>
-                  <p className="flex items-center gap-2">
-                    <Phone className="w-4 h-4 text-sliit-navy shrink-0" />
-                    <span>Landline: <a href={`tel:${b.phone}`} className="font-bold font-mono hover:underline">{b.phone}</a></span>
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <Phone className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Hotline: <a href={`tel:${b.mobile}`} className="font-bold font-mono hover:underline">{b.mobile}</a></span>
-                  </p>
+                  {b.phones && b.phones.length > 0 ? (
+                    b.phones.map((p, pIdx) => (
+                      <p key={pIdx} className="flex items-center gap-2">
+                        <Phone className={`w-4 h-4 shrink-0 ${pIdx === 0 ? "text-sliit-navy" : pIdx === 1 ? "text-emerald-600" : "text-sliit-orange"}`} />
+                        <span>{p.label}: <a href={`tel:${p.number.replace(/\s+/g, '')}`} className="font-bold font-mono hover:underline">{p.number}</a></span>
+                      </p>
+                    ))
+                  ) : (
+                    <>
+                      <p className="flex items-center gap-2">
+                        <Phone className="w-4 h-4 text-sliit-navy shrink-0" />
+                        <span>Landline: <a href={`tel:${b.phone}`} className="font-bold font-mono hover:underline">{b.phone}</a></span>
+                      </p>
+                      <p className="flex items-center gap-2">
+                        <Phone className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <span>Hotline: <a href={`tel:${b.mobile}`} className="font-bold font-mono hover:underline">{b.mobile}</a></span>
+                      </p>
+                    </>
+                  )}
                   <p className="flex items-center gap-2">
                     <Clock className="w-4 h-4 text-slate-400 shrink-0" />
                     <span>{b.hours}</span>
@@ -134,7 +169,7 @@ export default function BranchesPage() {
 
               <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
                 <a
-                  href={`tel:${b.mobile}`}
+                  href={`tel:${(b.mobile || b.phone).replace(/\s+/g, '')}`}
                   className="text-xs font-bold text-sliit-navy hover:text-sliit-orange transition-colors flex items-center gap-1"
                 >
                   <Phone className="w-3.5 h-3.5" />
@@ -142,7 +177,7 @@ export default function BranchesPage() {
                 </a>
 
                 <a
-                  href={`https://wa.me/94741623123?text=Hello%20Global%20Stanford%20Campus%2C%20I%20would%20like%20to%20visit%20the%20${encodeURIComponent(b.city)}.`}
+                  href={`https://wa.me/${b.whatsapp || '94741623123'}?text=Hello%20Global%20Stanford%20Campus%2C%20I%20would%20like%20to%20visit%20the%20${encodeURIComponent(b.city)}.`}
                   target="_blank"
                   rel="noreferrer"
                   className="px-4 py-2 rounded-xl bg-sliit-orange hover:bg-sliit-orange-600 text-white font-bold text-xs shadow-sm transition-all"
