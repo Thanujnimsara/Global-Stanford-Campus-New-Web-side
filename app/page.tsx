@@ -950,11 +950,11 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative rounded-3xl overflow-hidden shadow-card group h-64 sm:h-80">
+          <div className="relative rounded-3xl overflow-hidden shadow-card group h-64 sm:h-80 bg-[#072d38]">
             <img
               src="/images/afta_fintech_banner.jpeg"
               alt="Hilton Colombo Cohort"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              className="w-full h-full object-cover object-left group-hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex flex-col justify-end p-6 text-white">
               <span className="px-3 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-black uppercase w-max mb-2">

@@ -76,11 +76,11 @@ export default function CertificationsPage() {
               </div>
             </div>
 
-            <div className="rounded-3xl overflow-hidden shadow-card border border-slate-200 h-80">
+            <div className="rounded-3xl overflow-hidden shadow-card border border-slate-200 h-80 bg-[#072d38]">
               <img
                 src="/images/afta_fintech_banner.jpeg"
                 alt="AFTA FinTech Banner"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-left"
               />
             </div>
           </div>
