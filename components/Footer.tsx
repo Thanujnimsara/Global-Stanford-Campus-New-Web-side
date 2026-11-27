@@ -75,7 +75,7 @@ export default function Footer() {
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Head Office Campus</p>
                 <p className="text-xs sm:text-[13px] text-white font-medium mt-0.5 leading-snug">
-                  No 255, 3rd Floor, Kandy Road, Dalugama, Kelaniya, Sri Lanka
+                  No. 255, 3rd Floor, Pixel Building, Kandy Road, Dalugama, Kelaniya, Sri Lanka
                 </p>
               </div>
             </div>

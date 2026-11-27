@@ -25,12 +25,18 @@ export default function BranchesPage() {
     {
       city: "Kelaniya (Head Office & Main Campus)",
       province: "Western Province",
-      address: "No 255, 3rd Floor, Kandy Road, Dalugama, Kelaniya, Sri Lanka",
+      address: "No. 255, 3rd Floor, Pixel Building, Kandy Road, Dalugama, Kelaniya, Sri Lanka",
       phone: "0117 173 030",
-      mobile: "0744 124 772",
+      mobile: "074 262 3123",
+      whatsapp: "94742623123",
       email: "kelaniya@globalstanfordcampus.com",
       hours: "Monday – Sunday: 8:30 AM – 5:30 PM",
       features: "Executive Boardroom, Interactive Lecture Theatres, LMS Digital Studio, Admissions Desk",
+      phones: [
+        { label: "Land", number: "0117 173 030" },
+        { label: "Call center", number: "074 262 3123" },
+        { label: "Diploma", number: "0744 124 772" },
+      ],
     },
     {
       city: "Kandy Regional Campus",
