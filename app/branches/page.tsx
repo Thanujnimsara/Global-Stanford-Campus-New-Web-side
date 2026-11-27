@@ -59,10 +59,16 @@ export default function BranchesPage() {
       province: "Southern Province",
       address: "312/A/1/2, 2nd Floor, Wickramasinghe Building, Nupe, Matara",
       phone: "041 765 5556",
-      mobile: "0744 124 780",
+      mobile: "077 449 5915",
+      whatsapp: "94774495915",
       email: "matara@globalstanfordcampus.com",
       hours: "Tuesday – Sunday: 8:30 AM – 5:00 PM",
       features: "Maritime Logistics Desk, Student Study Pods, Exam Centre",
+      phones: [
+        { label: "Land", number: "041 765 5556" },
+        { label: "Call center", number: "077 449 5915" },
+        { label: "Diploma", number: "0744 124 770" },
+      ],
     },
     {
       city: "Badulla Regional Campus",
