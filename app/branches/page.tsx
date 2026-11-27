@@ -27,7 +27,7 @@ export default function BranchesPage() {
     {
       city: "Matara Regional Campus",
       province: "Southern Province",
-      address: "Anagarika Dharmapala Mawatha, Matara, Sri Lanka",
+      address: "312/A/1/2, 2nd Floor, Wickramasinghe Building, Nupe, Matara",
       phone: "041 765 5556",
       mobile: "0744 124 780",
       email: "matara@globalstanfordcampus.com",
