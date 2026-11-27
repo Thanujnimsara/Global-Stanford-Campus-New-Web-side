@@ -83,12 +83,16 @@ export default function BranchesPage() {
     {
       city: "Ampara Regional Campus",
       province: "Eastern Province",
-      address: "Main Street, Ampara, Sri Lanka",
-      phone: "0744 124 774",
-      mobile: "0744 124 774",
+      address: "People's Ceylon Upper Floor, Temple Junction, Ampara",
+      phone: "074 200 2860",
+      mobile: "074 200 2860",
+      whatsapp: "94742002860",
       email: "ampara@globalstanfordcampus.com",
       hours: "Wednesday – Sunday: 8:30 AM – 5:00 PM",
       features: "Bilingual Lecture Facilities (Tamil / English), Multimedia Labs",
+      phones: [
+        { label: "Hotline", number: "074 200 2860" },
+      ],
     },
     {
       city: "Jaffna Regional Campus",

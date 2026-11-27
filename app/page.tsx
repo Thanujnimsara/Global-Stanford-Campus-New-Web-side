@@ -234,7 +234,7 @@ export default function HomePage() {
     { city: "Kandy", type: "Regional Centre (Central)", phone: "0812 121 821", mobile: "0744 124 765", diploma: "0744 124 773", addr: "No. 483 B, 1st Floor, William Gopallawa Mw, Kandy" },
     { city: "Matara", type: "Regional Centre (Southern)", phone: "041 765 5556", mobile: "0744 124 780", addr: "312/A/1/2, 2nd Floor, Wickramasinghe Building, Nupe, Matara" },
     { city: "Badulla", type: "Regional Centre (Uva)", phone: "055 405 3030", mobile: "077 462 3123", diploma: "0744 124 771", addr: "No. 18/1, 1st Floor, Bank Road, Badulla" },
-    { city: "Ampara", type: "Regional Centre (Eastern)", phone: "0744 124 774", mobile: "0744 124 774", addr: "Main Street, Ampara" },
+    { city: "Ampara", type: "Regional Centre (Eastern)", phone: "074 200 2860", mobile: "074 200 2860", addr: "People's Ceylon Upper Floor, Temple Junction, Ampara" },
     { city: "Jaffna", type: "Regional Centre (Northern)", phone: "0744 124 772", mobile: "0744 124 772", addr: "Hospital Road, Jaffna" },
   ];
 
@@ -1072,13 +1072,15 @@ export default function HomePage() {
                 </div>
                 <p className="text-xs text-slate-500">{c.addr}</p>
                 <div className="space-y-1 pt-2 text-xs">
-                  <p className="flex items-center gap-2 text-slate-700">
-                    <Phone className="w-3.5 h-3.5 text-sliit-orange" />
-                    <span>{c.diploma ? "Land" : "Tel"}: <a href={`tel:${c.phone.replace(/\s+/g, '')}`} className="font-mono font-bold hover:underline">{c.phone}</a></span>
-                  </p>
+                  {c.phone && c.phone !== c.mobile && (
+                    <p className="flex items-center gap-2 text-slate-700">
+                      <Phone className="w-3.5 h-3.5 text-sliit-orange" />
+                      <span>{c.diploma ? "Land" : "Tel"}: <a href={`tel:${c.phone.replace(/\s+/g, '')}`} className="font-mono font-bold hover:underline">{c.phone}</a></span>
+                    </p>
+                  )}
                   <p className="flex items-center gap-2 text-slate-700">
                     <Phone className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>{c.diploma ? "Call Center" : "Mobile"}: <a href={`tel:${c.mobile.replace(/\s+/g, '')}`} className="font-mono font-bold hover:underline">{c.mobile}</a></span>
+                    <span>{c.diploma ? "Call Center" : "Hotline"}: <a href={`tel:${c.mobile.replace(/\s+/g, '')}`} className="font-mono font-bold hover:underline">{c.mobile}</a></span>
                   </p>
                   {c.diploma && (
                     <p className="flex items-center gap-2 text-slate-700">
