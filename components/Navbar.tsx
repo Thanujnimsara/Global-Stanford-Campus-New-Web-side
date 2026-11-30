@@ -170,7 +170,7 @@ export default function Navbar() {
                   >
                     <GraduationCap className="w-4 h-4 text-sliit-orange shrink-0" />
                     <div>
-                      <p className="font-bold">1-Year Fast-Track BBA Top-Up</p>
+                      <p className="font-bold">1-Year Fast-Track BBA Degrees</p>
                       <p className="text-[10px] text-slate-500 font-normal">
                         Direct Degree Completion (120 Credits)
                       </p>

@@ -103,7 +103,7 @@ export default function HomePage() {
 
   const bachelors = [
     {
-      title: "BBA in Business Management (1-Year Fast-Track Top-Up)",
+      title: "BBA in Business Management (1-Year Fast-Track)",
       credits: "120 Credits",
       duration: "1 Year Fast-Track (or 3-4 Yrs)",
       mode: "Blended (Online / Weekend)",
@@ -439,7 +439,7 @@ export default function HomePage() {
                   : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
               }`}
             >
-              🎓 1-Year BBA Top-Up (120 Cr)
+              🎓 1-Year BBA Degrees (120 Cr)
             </button>
             <button
               onClick={() => setActiveTab("diplomas")}

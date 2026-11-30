@@ -25,7 +25,7 @@ export default function ProgrammesPage() {
     {
       category: "bachelors",
       level: "Undergraduate Degree",
-      title: "BBA in Business Management (1-Year Fast-Track Top-Up)",
+      title: "BBA in Business Management (1-Year Fast-Track)",
       credits: "120 Credits",
       duration: "1 Year Fast-Track (or 3-4 Yrs)",
       mode: "Weekend / Blended Learning",
@@ -199,7 +199,7 @@ export default function ProgrammesPage() {
                 filter === "bachelors" ? "bg-sliit-orange text-white" : "bg-white/10 text-slate-200 hover:bg-white/20"
               }`}
             >
-              🎓 1-Yr BBA Top-Up (120 Cr)
+              🎓 1-Yr BBA (120 Cr)
             </button>
             <button
               onClick={() => setFilter("diplomas")}
@@ -301,7 +301,7 @@ export default function ProgrammesPage() {
               <div>
                 <span className="text-xs font-black uppercase tracking-wider text-sliit-orange">Degree Pathway</span>
                 <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-                  1-Year Fast-Track BBA Top-Up Degrees (120 Credits)
+                  1-Year Fast-Track BBA Degrees (120 Credits)
                 </h2>
               </div>
               <span className="text-xs font-semibold text-slate-500">UGC Recognised Universities</span>
