@@ -17,8 +17,10 @@ import {
   LogIn,
   Search,
 } from "lucide-react";
+import { useCampusInfo } from "@/lib/campusData";
 
 export default function Navbar() {
+  const { info } = useCampusInfo();
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [programsDropdownOpen, setProgramsDropdownOpen] = useState(false);
@@ -51,20 +53,20 @@ export default function Navbar() {
 
           <div className="flex items-center gap-3 xl:gap-4 text-slate-300 font-medium whitespace-nowrap">
             <a
-              href="tel:0117173030"
+              href={`tel:${(info.hotline || "0117173030").replace(/[^0-9]/g, "")}`}
               className="flex items-center gap-1.5 hover:text-white transition-colors whitespace-nowrap"
             >
               <Phone className="w-3 h-3 text-sliit-orange shrink-0" />
-              <span>Hotline: 0117 173 030 / 0744 124 772</span>
+              <span>Hotline: {info.hotline || "0117 173 030 / 0744 124 772"}</span>
             </a>
             <span className="text-white/20">|</span>
             <a
-              href="https://wa.me/94742623123"
+              href={`https://wa.me/${(info.whatsapp || "94742623123").replace(/[^0-9]/g, "")}`}
               target="_blank"
               rel="noreferrer"
               className="text-emerald-400 font-semibold hover:text-emerald-300 transition-colors flex items-center gap-1 whitespace-nowrap"
             >
-              <span>WhatsApp: 074 262 3123</span>
+              <span>WhatsApp: {info.whatsapp || "074 262 3123"}</span>
             </a>
             <span className="text-white/20">|</span>
             <Link

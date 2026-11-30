@@ -14,8 +14,10 @@ import {
   Search,
   Filter,
 } from "lucide-react";
+import { useCampusCourses } from "@/lib/campusData";
 
 export default function ProgrammesPage() {
+  const { courses } = useCampusCourses();
   const [filter, setFilter] = useState<"all" | "bachelors" | "diplomas" | "higher" | "postgrad" | "phd">("all");
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -237,6 +239,61 @@ export default function ProgrammesPage() {
 
       {/* Main Catalog Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+        {/* Dynamic Admin-Enrolled Courses (Live Sync from Admin Panel) */}
+        {courses && courses.length > 0 && (
+          <div className="space-y-6">
+            <div className="border-b border-slate-200 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <span className="text-xs font-black uppercase tracking-wider text-emerald-600 flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+                  Live Enrolling Courses
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                  Featured Academic Offerings
+                </h2>
+              </div>
+              <span className="text-xs font-bold text-sliit-orange bg-sliit-orange/10 px-3 py-1 rounded-full">
+                Direct Intake Available
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {courses.map((c) => (
+                <div key={c.id} className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-cardHover transition-all flex flex-col justify-between space-y-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-sliit-orange/10 text-sliit-orange">
+                        {c.stream || c.category || "Programme"}
+                      </span>
+                      {c.fee && (
+                        <span className="text-xs font-bold text-slate-900 font-mono bg-slate-100 px-2.5 py-1 rounded-lg">
+                          {c.fee}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-base font-bold text-slate-900 leading-snug">{c.title}</h3>
+                    <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">{c.description}</p>
+                  </div>
+                  <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span className="text-xs text-slate-500 font-medium flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5 text-sliit-orange" />
+                      {c.duration || "12 Months"}
+                    </span>
+                    <a
+                      href={`https://wa.me/94741623123?text=Hello%20Global%20Stanford%20Campus%2C%20I%20would%20like%20to%20enroll%20in%3A%20${encodeURIComponent(c.title)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="px-3.5 py-1.5 rounded-xl bg-sliit-orange hover:bg-sliit-orange-600 text-white font-bold text-xs shadow-sm transition-all"
+                    >
+                      Apply Online
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* SECTION 1: BACHELORS */}
         {(filter === "all" || filter === "bachelors") && (
           <div id="bachelors" className="space-y-6 scroll-mt-24">

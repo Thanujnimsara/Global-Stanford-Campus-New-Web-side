@@ -21,10 +21,15 @@ import {
   HelpCircle,
   ExternalLink,
   ChevronDown,
+  Clock,
 } from "lucide-react";
+import { useCampusInfo, useCampusCourses, useCampusNotices, defaultNotices } from "@/lib/campusData";
 
 export default function HomePage() {
-  const [activeTab, setActiveTab] = useState<"bachelors" | "diplomas" | "higher" | "postgrad" | "phd" | "fintech">("bachelors");
+  const { info } = useCampusInfo();
+  const { courses } = useCampusCourses();
+  const { notices } = useCampusNotices();
+  const [activeTab, setActiveTab] = useState<"bachelors" | "diplomas" | "higher" | "postgrad" | "phd" | "fintech" | "live-courses">("bachelors");
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
   // Dynamic Hero Background Slideshow with Smooth Ken Burns Motion
@@ -259,6 +264,33 @@ export default function HomePage() {
 
   return (
     <div className="bg-[#f8fafc] text-slate-900 pt-20">
+      {/* Top Real-time Notice Ticker Strip from Admin Panel */}
+      {notices && notices.length > 0 && (
+        <div className="bg-gradient-to-r from-[#09172f] via-[#122e5a] to-[#09172f] text-white border-b-2 border-sliit-orange/40 py-2.5 px-4 text-xs sticky top-20 z-40 shadow-sm backdrop-blur-md">
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 overflow-hidden">
+              <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider shrink-0 ${
+                notices[0].priority === "Urgent" ? "bg-red-500 text-white animate-pulse" : "bg-sliit-orange text-white"
+              }`}>
+                {notices[0].priority || "Notice"}
+              </span>
+              <p className="font-medium truncate text-slate-200 text-xs sm:text-[13px]">
+                <strong className="text-white">{notices[0].title}:</strong> {notices[0].body}
+              </p>
+            </div>
+            <a
+              href={`https://wa.me/${(info.whatsapp || "94742623123").replace(/[^0-9]/g, '')}?text=Hello%20Global%20Stanford%20Campus%2C%20I%20would%20like%20details%20about%3A%20${encodeURIComponent(notices[0].title)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden md:inline-flex items-center gap-1.5 text-sliit-orange hover:text-white font-bold shrink-0 transition-colors"
+            >
+              <span>Inquire / Apply</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+      )}
+
       {/* ============================================================== */}
       {/* 1. SLIIT STYLE HERO BANNER                                     */}
       {/* ============================================================== */}
@@ -386,6 +418,19 @@ export default function HomePage() {
 
           {/* Category Tabs */}
           <div className="flex flex-wrap items-center justify-center gap-2 pt-6">
+            {courses && courses.length > 0 && (
+              <button
+                onClick={() => setActiveTab("live-courses")}
+                className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+                  activeTab === "live-courses"
+                    ? "bg-sliit-orange text-white shadow-md shadow-sliit-orange/30"
+                    : "bg-white text-sliit-orange border border-sliit-orange/30 hover:bg-sliit-orange/5"
+                }`}
+              >
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>⭐ Enrolling Now ({courses.length})</span>
+              </button>
+            )}
             <button
               onClick={() => setActiveTab("bachelors")}
               className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
@@ -709,6 +754,47 @@ export default function HomePage() {
                     <span>View Certification Details</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Tab 7: Real-time Live Courses from Admin Panel */}
+        {activeTab === "live-courses" && courses && courses.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-in">
+            {courses.map((c) => (
+              <div
+                key={c.id}
+                className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-cardHover transition-all flex flex-col justify-between space-y-4"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-sliit-orange/10 text-sliit-orange">
+                      {c.stream || c.category || "Programme"}
+                    </span>
+                    {c.fee && (
+                      <span className="text-xs font-bold text-slate-900 font-mono bg-slate-100 px-2.5 py-1 rounded-lg">
+                        {c.fee}
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="text-base font-bold text-slate-900 leading-snug">{c.title}</h3>
+                  <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">{c.description}</p>
+                </div>
+                <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                  <span className="text-xs text-slate-500 font-medium flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5 text-sliit-orange" />
+                    {c.duration || "12 Months"}
+                  </span>
+                  <a
+                    href={`https://wa.me/${(info.whatsapp || "94742623123").replace(/[^0-9]/g, '')}?text=Hello%20Global%20Stanford%20Campus%2C%20I%20would%20like%20to%20enroll%20in%3A%20${encodeURIComponent(c.title)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-3.5 py-1.5 rounded-xl bg-sliit-orange hover:bg-sliit-orange-600 text-white font-bold text-xs shadow-sm transition-all"
+                  >
+                    Apply Online
+                  </a>
                 </div>
               </div>
             ))}
@@ -1128,65 +1214,44 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-6 flex gap-4 items-start">
-              <div className="w-14 h-14 rounded-xl bg-sliit-orange text-white flex flex-col items-center justify-center shrink-0 font-black">
-                <span className="text-lg leading-none">2026</span>
-                <span className="text-[10px] uppercase">INTAKE</span>
-              </div>
-              <div className="space-y-1.5">
-                <h4 className="font-bold text-sm text-white">2026/2027 Academic Year Admissions</h4>
-                <p className="text-xs text-slate-300">
-                  Applications are open for 24 Diplomas and 1-Year Fast-Track BBA Top-Up programmes across all centres.
-                </p>
-                <a
-                  href="https://wa.me/94741623123?text=Hello%2C%20I%20would%20like%20to%20apply%20for%20the%202026/2027%20intake."
-                  className="inline-flex items-center gap-1 text-xs font-bold text-sliit-orange hover:underline pt-1"
+            {(notices && notices.length > 0 ? notices.slice(0, 3) : defaultNotices).map((n, nIdx) => (
+              <div
+                key={n.id || nIdx}
+                className="bg-white/5 border border-white/10 rounded-2xl p-6 flex gap-4 items-start hover:border-sliit-orange/40 transition-colors"
+              >
+                <div
+                  className={`w-14 h-14 rounded-xl text-white flex flex-col items-center justify-center shrink-0 font-black ${
+                    n.priority === "Urgent"
+                      ? "bg-sliit-orange"
+                      : nIdx === 1
+                      ? "bg-sliit-navy-600"
+                      : "bg-emerald-600"
+                  }`}
                 >
-                  <span>Apply for this Intake</span>
-                  <ArrowRight className="w-3 h-3" />
-                </a>
+                  <span className="text-sm leading-none font-black truncate max-w-[50px] text-center">
+                    {n.priority || (nIdx === 0 ? "2026" : nIdx === 1 ? "AFTA" : "BMICH")}
+                  </span>
+                  <span className="text-[9px] uppercase tracking-wider mt-1 text-slate-200">
+                    {n.category || (nIdx === 0 ? "INTAKE" : nIdx === 1 ? "FINTECH" : "NOTICE")}
+                  </span>
+                </div>
+                <div className="space-y-1.5 flex-1 min-w-0">
+                  <h4 className="font-bold text-sm text-white truncate">{n.title}</h4>
+                  <p className="text-xs text-slate-300 line-clamp-3 leading-relaxed">
+                    {n.body}
+                  </p>
+                  <a
+                    href={`https://wa.me/${(info.whatsapp || "94742623123").replace(/[^0-9]/g, '')}?text=Hello%20Global%20Stanford%20Campus%2C%20I%20would%20like%20details%20regarding%20notice%3A%20${encodeURIComponent(n.title)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-sliit-orange hover:underline pt-1"
+                  >
+                    <span>Inquire for this Notice</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </a>
+                </div>
               </div>
-            </div>
-
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-6 flex gap-4 items-start">
-              <div className="w-14 h-14 rounded-xl bg-sliit-navy-600 text-white flex flex-col items-center justify-center shrink-0 font-black">
-                <span className="text-lg leading-none">AFTA</span>
-                <span className="text-[10px] uppercase">FINTECH</span>
-              </div>
-              <div className="space-y-1.5">
-                <h4 className="font-bold text-sm text-white">Hilton Executive FinTech Cohort</h4>
-                <p className="text-xs text-slate-300">
-                  Upcoming weekend executive masterclass and networking sessions at Hilton Colombo with HKU curriculum.
-                </p>
-                <Link
-                  href="/certifications#fintech"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-sliit-orange hover:underline pt-1"
-                >
-                  <span>Enroll in FinTech Cohort</span>
-                  <ArrowRight className="w-3 h-3" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-6 flex gap-4 items-start">
-              <div className="w-14 h-14 rounded-xl bg-emerald-600 text-white flex flex-col items-center justify-center shrink-0 font-black">
-                <span className="text-lg leading-none">BMICH</span>
-                <span className="text-[10px] uppercase">AWARDS</span>
-              </div>
-              <div className="space-y-1.5">
-                <h4 className="font-bold text-sm text-white">Annual Convocation Registration</h4>
-                <p className="text-xs text-slate-300">
-                  Graduating students are invited to complete graduation registration for the upcoming BMICH ceremony.
-                </p>
-                <a
-                  href="tel:0117173030"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-sliit-orange hover:underline pt-1"
-                >
-                  <span>Call Convocation Desk</span>
-                  <ArrowRight className="w-3 h-3" />
-                </a>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
