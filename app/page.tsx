@@ -401,23 +401,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Section Action Links */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-4">
-          <Link
-            href="/programmes"
-            className="px-7 py-3.5 rounded-xl bg-sliit-orange hover:bg-sliit-orange-600 text-white font-bold text-xs sm:text-sm tracking-wide shadow-lg shadow-sliit-orange/30 transition-all hover:scale-105 flex items-center gap-2"
-          >
-            <span>Explore Academic Programmes</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-          <Link
-            href="/branches"
-            className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/20 backdrop-blur-md transition-all flex items-center gap-2"
-          >
-            <MapPin className="w-4 h-4 text-sliit-orange" />
-            <span>Visit Our Regional Campuses</span>
-          </Link>
-        </div>
+
 
         {/* LIGHTBOX MODAL FOR FULL-SCREEN VIEW */}
         {selectedPhotoIndex !== null && (
