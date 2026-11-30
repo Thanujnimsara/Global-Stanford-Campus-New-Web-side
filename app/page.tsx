@@ -323,12 +323,21 @@ export default function HomePage() {
       {/* 3. DYNAMIC FULL-SCREEN CONVOCATION & CAMPUS LIFE SHOWCASE      */}
       {/* ============================================================== */}
       <section id="convocation-showcase" className="relative py-16 sm:py-24 bg-gradient-to-b from-[#07152b] via-[#091e3d] to-[#07152b] text-white overflow-hidden border-b border-white/10">
+        {/* Transparent Campus Logo Watermark in Background (Winiwida pena logo eka yatin) */}
+        <div className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden z-0">
+          <img
+            src="/logo.png"
+            alt=""
+            className="w-[450px] sm:w-[600px] lg:w-[720px] max-w-none opacity-[0.08] select-none filter contrast-125"
+          />
+        </div>
+
         {/* Ambient background glow accents */}
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-sliit-orange/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Section Header */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-14 text-center space-y-4">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-14 text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sliit-orange/15 border border-sliit-orange/30 text-sliit-orange text-xs font-black uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Premier Higher Education Sanctuary</span>
@@ -341,7 +350,7 @@ export default function HomePage() {
             </span>
           </h2>
 
-          <div className="max-w-3xl mx-auto space-y-3 text-slate-300 text-sm sm:text-base leading-relaxed text-center sm:text-justify font-normal">
+          <div className="max-w-3xl mx-auto space-y-3 text-slate-300 text-sm sm:text-base leading-relaxed text-center font-normal">
             <p>
               Step into an academic sanctuary where global educational standards meet the aspirations of tomorrow’s leaders. With modern learning centers across Kandy, Kelaniya, Matara, Ampara, and Badulla, Global Stanford Campus is dedicated to empowering students with internationally recognized qualifications and practical industry excellence.
             </p>
