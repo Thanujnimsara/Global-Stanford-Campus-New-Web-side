@@ -22,8 +22,6 @@ import {
   ExternalLink,
   ChevronDown,
   Clock,
-  Play,
-  Pause,
   Maximize2,
   ChevronLeft,
   X,
@@ -35,7 +33,6 @@ export default function HomePage() {
   const { courses } = useCampusCourses();
   const { notices } = useCampusNotices();
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
-  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
 
   // Dynamic 6-Photo Convocation & Student Life Carousel (Rawmata yana widiyata)
@@ -348,30 +345,7 @@ export default function HomePage() {
             Witness the inspiring journey of over 10,000 ambitious graduates celebrating internationally accredited qualifications and stepping boldly into global leadership.
           </p>
 
-          {/* Interactive Marquee Controls */}
-          <div className="flex items-center justify-center gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => setIsCarouselPaused((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-semibold backdrop-blur-sm border border-white/10 transition-colors"
-              title={isCarouselPaused ? "Resume rotation" : "Pause rotation"}
-            >
-              {isCarouselPaused ? (
-                <>
-                  <Play className="w-3 h-3 text-sliit-orange fill-sliit-orange" />
-                  <span>Resume Rotation</span>
-                </>
-              ) : (
-                <>
-                  <Pause className="w-3 h-3 text-sliit-orange" />
-                  <span>Pause Rotation</span>
-                </>
-              )}
-            </button>
-            <span className="text-xs text-slate-400 font-medium hidden sm:inline">
-              Hover over any photo to pause & explore
-            </span>
-          </div>
+
         </div>
 
         {/* FULL SCREEN / FULL-WIDTH CONTINUOUS ROTATING CAROUSEL (Rawmata yana widiyata) */}
@@ -381,12 +355,7 @@ export default function HomePage() {
           <div className="absolute top-0 bottom-0 right-0 w-12 sm:w-28 bg-gradient-to-l from-[#07152b] to-transparent z-10 pointer-events-none" />
 
           {/* The Infinite Scrolling Track */}
-          <div
-            className="animate-infinite-loop flex gap-4 sm:gap-6 items-center"
-            style={{
-              animationPlayState: isCarouselPaused ? "paused" : "running",
-            }}
-          >
+          <div className="animate-infinite-loop flex gap-4 sm:gap-6 items-center">
             {[...convocationSlides, ...convocationSlides].map((slide, idx) => (
               <div
                 key={idx}
