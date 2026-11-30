@@ -293,11 +293,15 @@ export default function HomePage() {
             <span className="absolute -bottom-1.5 -left-1.5 w-4 h-4 border-b-2 border-l-2 border-sliit-orange/70" />
             <span className="absolute -bottom-1.5 -right-1.5 w-4 h-4 border-b-2 border-r-2 border-sliit-orange/70" />
 
-            <div className="flex flex-col items-center gap-3">
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden p-2 bg-[#09172f] ring-4 ring-sliit-orange/20 shadow-lg">
-                <img src="/logo.png" alt="Global Stanford Campus Crest" className="w-full h-full object-contain" />
+            <div className="flex flex-col items-center gap-4">
+              <div className="relative py-1">
+                <img
+                  src="/logo.png"
+                  alt="Global Stanford Campus Crest"
+                  className="w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 object-contain mx-auto filter drop-shadow-md transition-transform duration-300 hover:scale-105"
+                />
               </div>
-              <div className="space-y-0.5 pt-1">
+              <div className="space-y-1 pt-1 text-center">
                 <h3 className="text-sm sm:text-base font-black tracking-[0.25em] text-[#09172f] uppercase">
                   GLOBAL STANFORD CAMPUS
                 </h3>
