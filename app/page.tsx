@@ -22,6 +22,11 @@ import {
   ExternalLink,
   ChevronDown,
   Clock,
+  Play,
+  Pause,
+  Maximize2,
+  ChevronLeft,
+  X,
 } from "lucide-react";
 import { useCampusInfo, useCampusCourses, useCampusNotices, defaultNotices } from "@/lib/campusData";
 
@@ -30,6 +35,48 @@ export default function HomePage() {
   const { courses } = useCampusCourses();
   const { notices } = useCampusNotices();
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
+  const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
+
+  // Dynamic 6-Photo Convocation & Student Life Carousel (Rawmata yana widiyata)
+  const convocationSlides = [
+    {
+      src: "/images/convocation/grad_stage_hall.jpg",
+      tag: "Main Stage Honours",
+      title: "Global Stanford Campus Convocation",
+      desc: "Distinguished academic leadership conferring undergraduate and postgraduate degrees on the grand stage.",
+    },
+    {
+      src: "/images/convocation/grad_group_huge.jpg",
+      tag: "Historic Congregation",
+      title: "Over 1,000 Proud Graduates",
+      desc: "A milestone assembly of tomorrow's leaders, scholars, and industry innovators gathered before the grand monumental pavilion.",
+    },
+    {
+      src: "/images/convocation/grad_audience.jpg",
+      tag: "Auditorium Ceremony",
+      title: "A New Chapter of Excellence",
+      desc: "Graduates seated proudly in ceremonial robes, ready to conquer the global corporate and technology world.",
+    },
+    {
+      src: "/images/convocation/grad_procession_traditional.jpg",
+      tag: "Cultural Heritage",
+      title: "Solemn Academic Procession",
+      desc: "Honouring Sri Lankan heritage with traditional ceremonial fanfare and the university mace procession.",
+    },
+    {
+      src: "/images/convocation/grad_red_carpet.jpg",
+      tag: "Red Carpet Pathway",
+      title: "Pathway to Global Success",
+      desc: "Scholars marching with pride through the international flags pavilion on their graduation day.",
+    },
+    {
+      src: "/images/convocation/grad_elephants.jpg",
+      tag: "Cherished Memories",
+      title: "Commemorative Keepsakes",
+      desc: "Celebrating lifelong memories, hard-earned triumphs, and the bond of the Global Stanford alumni network.",
+    },
+  ];
 
   // Dynamic Hero Background Slideshow with Smooth Ken Burns Motion
   const heroBackgrounds = [
@@ -276,57 +323,205 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================== */}
-      {/* 3. WELCOME TO GLOBAL STANFORD CAMPUS - INSTITUTIONAL SANCTUARY */}
+      {/* 3. DYNAMIC FULL-SCREEN CONVOCATION & CAMPUS LIFE SHOWCASE      */}
       {/* ============================================================== */}
-      <section id="welcome" className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#fbf9f4] via-[#f7f5ed] to-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
-        {/* Subtle decorative background watermark */}
-        <div className="absolute inset-0 pointer-events-none flex items-center justify-center opacity-[0.03]">
-          <img src="/logo.png" alt="" className="w-[600px] h-[600px] object-contain" />
-        </div>
+      <section id="convocation-showcase" className="relative py-16 sm:py-24 bg-gradient-to-b from-[#07152b] via-[#091e3d] to-[#07152b] text-white overflow-hidden border-b border-white/10">
+        {/* Ambient background glow accents */}
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-sliit-orange/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative max-w-4xl mx-auto">
-          {/* Framed Royal Certificate Plaque Container */}
-          <div className="relative w-full max-w-[880px] mx-auto rounded-2xl sm:rounded-3xl shadow-2xl shadow-amber-950/10 border border-[#e2d6c2]/80 overflow-hidden bg-white">
-            {/* The Full Artwork Plaque */}
-            <img
-              src="/welcome-banner.jpg"
-              alt="Welcome to Global Stanford Campus - Premier Higher Education Sanctuary"
-              className="w-full h-auto object-contain block select-none"
-            />
-
-            {/* Interactive Clickable Overlay Buttons for the artwork buttons */}
-            <Link
-              href="/programmes"
-              className="absolute left-[21.6%] top-[94.3%] w-[28.6%] h-[4.4%] rounded-xl transition-all duration-300 hover:ring-2 hover:ring-sliit-orange hover:bg-sliit-orange/15 cursor-pointer"
-              title="Explore Academic Programmes"
-              aria-label="Explore Academic Programmes"
-            />
-            <Link
-              href="/branches"
-              className="absolute left-[52.3%] top-[94.2%] w-[25.0%] h-[4.5%] rounded-xl transition-all duration-300 hover:ring-2 hover:ring-slate-400 hover:bg-slate-900/10 cursor-pointer"
-              title="Visit Our Regional Campuses"
-              aria-label="Visit Our Regional Campuses"
-            />
+        {/* Section Header */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-14 text-center space-y-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sliit-orange/15 border border-sliit-orange/30 text-sliit-orange text-xs font-black uppercase tracking-wider">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Celebrating Academic Triumph</span>
           </div>
 
-          {/* Mobile Quick Action Buttons - for convenient single-tap access on phone screens */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4 sm:hidden">
-            <Link
-              href="/programmes"
-              className="px-6 py-3 rounded-xl bg-sliit-orange hover:bg-sliit-orange-600 text-white font-bold text-xs tracking-wide shadow-md shadow-sliit-orange/20 transition-all flex items-center gap-2"
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
+            Life, Pride & Convocations at{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-sliit-orange via-amber-300 to-sliit-orange">
+              Global Stanford Campus
+            </span>
+          </h2>
+
+          <p className="max-w-2xl mx-auto text-slate-300 text-sm sm:text-base leading-relaxed">
+            Witness the inspiring journey of over 10,000 ambitious graduates celebrating internationally accredited qualifications and stepping boldly into global leadership.
+          </p>
+
+          {/* Interactive Marquee Controls */}
+          <div className="flex items-center justify-center gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => setIsCarouselPaused((prev) => !prev)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-semibold backdrop-blur-sm border border-white/10 transition-colors"
+              title={isCarouselPaused ? "Resume rotation" : "Pause rotation"}
             >
-              <span>Explore Academic Programmes</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-            <Link
-              href="/branches"
-              className="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs border border-slate-200 shadow-sm transition-all flex items-center gap-2"
-            >
-              <MapPin className="w-3.5 h-3.5 text-sliit-orange" />
-              <span>Visit Regional Campuses</span>
-            </Link>
+              {isCarouselPaused ? (
+                <>
+                  <Play className="w-3 h-3 text-sliit-orange fill-sliit-orange" />
+                  <span>Resume Rotation</span>
+                </>
+              ) : (
+                <>
+                  <Pause className="w-3 h-3 text-sliit-orange" />
+                  <span>Pause Rotation</span>
+                </>
+              )}
+            </button>
+            <span className="text-xs text-slate-400 font-medium hidden sm:inline">
+              Hover over any photo to pause & explore
+            </span>
           </div>
         </div>
+
+        {/* FULL SCREEN / FULL-WIDTH CONTINUOUS ROTATING CAROUSEL (Rawmata yana widiyata) */}
+        <div className="relative w-full overflow-hidden py-4 select-none">
+          {/* Edge shadow fades for seamless continuous look */}
+          <div className="absolute top-0 bottom-0 left-0 w-12 sm:w-28 bg-gradient-to-r from-[#07152b] to-transparent z-10 pointer-events-none" />
+          <div className="absolute top-0 bottom-0 right-0 w-12 sm:w-28 bg-gradient-to-l from-[#07152b] to-transparent z-10 pointer-events-none" />
+
+          {/* The Infinite Scrolling Track */}
+          <div
+            className="animate-infinite-loop flex gap-4 sm:gap-6 items-center"
+            style={{
+              animationPlayState: isCarouselPaused ? "paused" : "running",
+            }}
+          >
+            {[...convocationSlides, ...convocationSlides].map((slide, idx) => (
+              <div
+                key={idx}
+                onClick={() => setSelectedPhotoIndex(idx % convocationSlides.length)}
+                className="group relative shrink-0 w-[300px] sm:w-[400px] lg:w-[460px] h-[210px] sm:h-[280px] lg:h-[320px] rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-white/15 shadow-2xl shadow-black/50 cursor-pointer transition-all duration-500 hover:scale-[1.03] hover:border-sliit-orange/80 hover:shadow-sliit-orange/20"
+              >
+                {/* Background Image */}
+                <img
+                  src={slide.src}
+                  alt={slide.title}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+
+                {/* Dark Vignette & Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+
+                {/* Top Badge */}
+                <div className="absolute top-3.5 left-3.5 z-10">
+                  <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-black/60 text-sliit-orange border border-sliit-orange/30 backdrop-blur-md">
+                    {slide.tag}
+                  </span>
+                </div>
+
+                {/* Top-Right Quick Zoom Button */}
+                <div className="absolute top-3.5 right-3.5 z-10 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-md border border-white/20">
+                  <Maximize2 className="w-3.5 h-3.5" />
+                </div>
+
+                {/* Bottom Content / Caption */}
+                <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 z-10 space-y-1 transform transition-transform duration-300 group-hover:-translate-y-1">
+                  <h3 className="text-base sm:text-lg font-bold text-white leading-snug drop-shadow-sm group-hover:text-sliit-orange transition-colors">
+                    {slide.title}
+                  </h3>
+                  <p className="text-xs text-slate-300 line-clamp-2 leading-relaxed">
+                    {slide.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Section Action Links */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-4">
+          <Link
+            href="/convocation24"
+            className="px-6 py-3.5 rounded-xl bg-sliit-orange hover:bg-sliit-orange-600 text-white font-bold text-xs sm:text-sm tracking-wide shadow-lg shadow-sliit-orange/30 transition-all hover:scale-105 flex items-center gap-2"
+          >
+            <span>Explore Convocation 2024 Gallery</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+          <Link
+            href="/programmes"
+            className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/20 backdrop-blur-md transition-all flex items-center gap-2"
+          >
+            <GraduationCap className="w-4 h-4 text-sliit-orange" />
+            <span>Discover Academic Pathways</span>
+          </Link>
+        </div>
+
+        {/* LIGHTBOX MODAL FOR FULL-SCREEN VIEW */}
+        {selectedPhotoIndex !== null && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 animate-fade-in"
+            onClick={() => setSelectedPhotoIndex(null)}
+          >
+            <div
+              className="relative max-w-5xl w-full bg-slate-900 border border-slate-700 rounded-3xl overflow-hidden shadow-2xl space-y-4 p-4 sm:p-6"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Close Button */}
+              <button
+                type="button"
+                onClick={() => setSelectedPhotoIndex(null)}
+                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-red-600 text-white flex items-center justify-center transition-colors border border-white/20"
+                aria-label="Close modal"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              {/* Prev / Next Buttons */}
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectedPhotoIndex(
+                    (selectedPhotoIndex - 1 + convocationSlides.length) % convocationSlides.length
+                  )
+                }
+                className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/60 hover:bg-sliit-orange text-white flex items-center justify-center transition-colors border border-white/20 shadow-lg"
+                aria-label="Previous photo"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectedPhotoIndex((selectedPhotoIndex + 1) % convocationSlides.length)
+                }
+                className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-black/60 hover:bg-sliit-orange text-white flex items-center justify-center transition-colors border border-white/20 shadow-lg"
+                aria-label="Next photo"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+
+              {/* Active Image */}
+              <div className="relative w-full max-h-[70vh] flex items-center justify-center bg-black/50 rounded-2xl overflow-hidden">
+                <img
+                  src={convocationSlides[selectedPhotoIndex].src}
+                  alt={convocationSlides[selectedPhotoIndex].title}
+                  className="max-w-full max-h-[70vh] object-contain rounded-xl"
+                />
+              </div>
+
+              {/* Caption */}
+              <div className="px-2 pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-t border-slate-800">
+                <div>
+                  <span className="text-[11px] font-black uppercase tracking-wider text-sliit-orange">
+                    {convocationSlides[selectedPhotoIndex].tag}
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-bold text-white">
+                    {convocationSlides[selectedPhotoIndex].title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-300">
+                    {convocationSlides[selectedPhotoIndex].desc}
+                  </p>
+                </div>
+                <div className="text-xs text-slate-400 font-mono shrink-0">
+                  {selectedPhotoIndex + 1} of {convocationSlides.length}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* ============================================================== */}
