@@ -328,7 +328,7 @@ export default function HomePage() {
           <img
             src="/logo.png"
             alt=""
-            className="w-[450px] sm:w-[600px] lg:w-[720px] max-w-none opacity-[0.08] select-none filter contrast-125"
+            className="w-[500px] sm:w-[680px] lg:w-[820px] max-w-none opacity-[0.18] select-none filter contrast-125 brightness-110"
           />
         </div>
 
