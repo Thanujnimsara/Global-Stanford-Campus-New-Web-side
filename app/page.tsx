@@ -29,7 +29,6 @@ export default function HomePage() {
   const { info } = useCampusInfo();
   const { courses } = useCampusCourses();
   const { notices } = useCampusNotices();
-  const [activeTab, setActiveTab] = useState<"bachelors" | "diplomas" | "higher" | "postgrad" | "phd" | "fintech" | "live-courses">("bachelors");
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
   // Dynamic Hero Background Slideshow with Smooth Ken Burns Motion
@@ -99,130 +98,6 @@ export default function HomePage() {
     { number: "24+", label: "Diploma & Degree Streams", sub: "Undergraduate to PhD" },
     { number: "6", label: "Regional Campuses", sub: "Island-wide Network" },
     { number: "100%", label: "UGC Recognised Pathways", sub: "Global University Articulations" },
-  ];
-
-  const bachelors = [
-    {
-      title: "BBA in Business Management (1-Year Fast-Track)",
-      credits: "120 Credits",
-      duration: "1 Year Fast-Track (or 3-4 Yrs)",
-      mode: "Blended (Online / Weekend)",
-      desc: "Designed for diploma and higher diploma holders seeking direct final-year degree completion with UGC recognition.",
-      inquiry: "1-Year Fast-Track Top-Up Degree",
-    },
-    {
-      title: "BBA in Information Systems & Technology",
-      credits: "120 Credits",
-      duration: "1 Year Top-Up / 3 Years",
-      mode: "Weekend / Digital Learning",
-      desc: "Comprehensive curriculum combining enterprise software, database management, and executive computing.",
-      inquiry: "BBA in Information Systems",
-    },
-    {
-      title: "BBA in Human Resource Management",
-      credits: "120 Credits",
-      duration: "1 Year Top-Up / 3 Years",
-      mode: "Blended Learning",
-      desc: "Equipping aspiring leaders with strategic talent management, labour law, and organizational leadership skills.",
-      inquiry: "BBA in HRM",
-    },
-    {
-      title: "BBA in Economics & Global Finance",
-      credits: "120 Credits",
-      duration: "1 Year Top-Up / 3 Years",
-      mode: "Blended Learning",
-      desc: "Focus on corporate finance, international economics, financial modelling, and market dynamics.",
-      inquiry: "BBA in Economics",
-    },
-  ];
-
-  const diplomas = [
-    { name: "Diploma in Artificial Intelligence (AI)", field: "Technology", duration: "6-12 Months", credits: "30 Credits" },
-    { name: "Diploma in Cybersecurity & Network Defense", field: "Technology", duration: "6-12 Months", credits: "30 Credits" },
-    { name: "Diploma in Blockchain & Web3 Technologies", field: "Technology", duration: "6-12 Months", credits: "30 Credits" },
-    { name: "Diploma in Information Technology (IT)", field: "Technology", duration: "6-12 Months", credits: "30 Credits" },
-    { name: "Diploma in Business Management", field: "Management", duration: "6-12 Months", credits: "30 Credits" },
-    { name: "Diploma in Human Resource Management (HRM)", field: "Management", duration: "6-12 Months", credits: "30 Credits" },
-    { name: "Diploma in Digital Marketing & E-Commerce", field: "Marketing", duration: "6-12 Months", credits: "30 Credits" },
-    { name: "Diploma in Tourism & Hospitality Management", field: "Hospitality", duration: "6-12 Months", credits: "30 Credits" },
-    { name: "Diploma in Logistics & Supply Chain Management", field: "Logistics", duration: "6-12 Months", credits: "30 Credits" },
-    { name: "Diploma in Psychology & Counselling", field: "Healthcare", duration: "6-12 Months", credits: "30 Credits" },
-    { name: "Diploma in Primary School Education & Teaching", field: "Education", duration: "6-12 Months", credits: "30 Credits" },
-    { name: "Diploma in Professional English", field: "Languages", duration: "6-12 Months", credits: "30 Credits" },
-  ];
-
-  const higherDiplomas = [
-    { title: "Higher Diploma in Business Administration", duration: "18 Months", credits: "60 Credits", path: "Leads to Final Year BBA" },
-    { title: "Higher Diploma in Information Technology & Computing", duration: "18 Months", credits: "60 Credits", path: "Direct Software/IT Pathway" },
-    { title: "Higher Diploma in Human Resource Leadership", duration: "18 Months", credits: "60 Credits", path: "Leads to Final Year BBA" },
-    { title: "Higher Diploma in Logistics & Global Supply Chains", duration: "18 Months", credits: "60 Credits", path: "Industry-aligned accreditation" },
-  ];
-
-  const postgradPrograms = [
-    {
-      title: "Master of Education (M.Ed)",
-      credits: "60 Credits",
-      duration: "2 Years",
-      desc: "Designed for education administrators, principals, and senior teachers aiming for academic leadership.",
-      badge: "Postgraduate Degree",
-    },
-    {
-      title: "Master of Business Administration (MBA) — Management",
-      credits: "60 Credits",
-      duration: "2 Years",
-      desc: "Executive strategic management, international business, and leadership for corporate professionals.",
-      badge: "Postgraduate Degree",
-    },
-    {
-      title: "Master of Business Administration (MBA) — Banking & Finance",
-      credits: "60 Credits",
-      duration: "2 Years",
-      desc: "Advanced financial management, risk analysis, and capital markets for banking sector executives.",
-      badge: "Postgraduate Degree",
-    },
-    {
-      title: "Postgraduate Diploma in Education Management",
-      credits: "32 Credits",
-      duration: "1 Year",
-      desc: "Curriculum planning, pedagogical governance, and institutional management.",
-      badge: "PG Diploma",
-    },
-  ];
-
-  const doctoralPrograms = [
-    {
-      title: "Doctor of Philosophy (PhD) in Management",
-      credits: "60 Credits",
-      duration: "3 Years",
-      desc: "Original research, thesis defense, and academic publication under internationally qualified supervisors.",
-    },
-    {
-      title: "Doctor of Philosophy (PhD) in Education",
-      credits: "60 Credits",
-      duration: "3 Years",
-      desc: "Rigorous educational research tackling educational leadership, curriculum development, and pedagogy.",
-    },
-  ];
-
-  const fintechPrograms = [
-    {
-      title: "Asian FinTech Academy (AFTA) Executive Certification",
-      partner: "HKU-Based Coursework & Global Curriculum",
-      venue: "Hilton Colombo Executive Cohorts & Digital Sessions",
-      desc: "Comprehensive modules covering blockchain, AI in finance, RegTech, payment systems, and digital currencies.",
-    },
-    {
-      title: "GAFM USA Board Certifications & Fellowships",
-      partner: "Global Academy of Finance & Management (USA)",
-      venue: "Globally Recognized International Board Framework",
-      desc: "Internationally chartered certifications recognised across global financial institutions and multinational corporations.",
-    },
-    {
-      title: "Recognised Prior Learning (RPL) Evaluation Pathway",
-      partner: "Global Accreditation Board",
-      venue: "Direct Assessment of Executive Work Experience",
-      desc: "Evaluate your years of managerial or technical expertise to receive formal degree credits or certifications.",
-    },
   ];
 
   interface CampusItem {
@@ -344,13 +219,13 @@ export default function HomePage() {
 
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-4 pt-4">
-              <a
-                href="#programmes-explorer"
+              <Link
+                href="/programmes"
                 className="px-7 py-3.5 rounded-xl bg-sliit-orange hover:bg-sliit-orange-600 text-white font-black text-sm uppercase tracking-wider shadow-lg shadow-sliit-orange/30 transition-all hover:scale-[1.03] flex items-center gap-2"
               >
                 <span>CHOOSE YOUR PROGRAMME</span>
                 <ArrowRight className="w-4 h-4" />
-              </a>
+              </Link>
 
               <Link
                 href="/about"
@@ -401,405 +276,81 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================== */}
-      {/* 3. SLIIT STYLE PROGRAMMES EXPLORER WITH TABS                   */}
+      {/* 3. WELCOME TO GLOBAL STANFORD CAMPUS - INSTITUTIONAL SANCTUARY */}
       {/* ============================================================== */}
-      <section id="programmes-explorer" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="text-center space-y-3 mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sliit-orange/10 text-sliit-orange text-xs font-bold tracking-wider uppercase">
-            Study at Global Stanford Campus
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
-            Shape Your Future,{" "}
-            <span className="text-sliit-navy">Choose the Right Programme</span>
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-normal">
-            Whether you want a 1-year top-up degree, a specialized diploma, or doctoral research, explore our industry-focused curricula.
-          </p>
-
-          {/* Category Tabs */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-6">
-            {courses && courses.length > 0 && (
-              <button
-                onClick={() => setActiveTab("live-courses")}
-                className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
-                  activeTab === "live-courses"
-                    ? "bg-sliit-orange text-white shadow-md shadow-sliit-orange/30"
-                    : "bg-white text-sliit-orange border border-sliit-orange/30 hover:bg-sliit-orange/5"
-                }`}
-              >
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>⭐ Enrolling Now ({courses.length})</span>
-              </button>
-            )}
-            <button
-              onClick={() => setActiveTab("bachelors")}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
-                activeTab === "bachelors"
-                  ? "bg-sliit-navy text-white shadow-md shadow-sliit-navy/30"
-                  : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
-              }`}
-            >
-              🎓 1-Year BBA Degrees (120 Cr)
-            </button>
-            <button
-              onClick={() => setActiveTab("diplomas")}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
-                activeTab === "diplomas"
-                  ? "bg-sliit-navy text-white shadow-md shadow-sliit-navy/30"
-                  : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
-              }`}
-            >
-              📜 24 Diplomas (30 Cr)
-            </button>
-            <button
-              onClick={() => setActiveTab("higher")}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
-                activeTab === "higher"
-                  ? "bg-sliit-navy text-white shadow-md shadow-sliit-navy/30"
-                  : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
-              }`}
-            >
-              🏛️ Higher Diplomas (60 Cr)
-            </button>
-            <button
-              onClick={() => setActiveTab("postgrad")}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
-                activeTab === "postgrad"
-                  ? "bg-sliit-navy text-white shadow-md shadow-sliit-navy/30"
-                  : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
-              }`}
-            >
-              🎓 Postgraduate (M.Ed &amp; MBA)
-            </button>
-            <button
-              onClick={() => setActiveTab("phd")}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
-                activeTab === "phd"
-                  ? "bg-sliit-navy text-white shadow-md shadow-sliit-navy/30"
-                  : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
-              }`}
-            >
-              🔬 PhD Doctorates
-            </button>
-            <button
-              onClick={() => setActiveTab("fintech")}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
-                activeTab === "fintech"
-                  ? "bg-sliit-navy text-white shadow-md shadow-sliit-navy/30"
-                  : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
-              }`}
-            >
-              💳 FinTech &amp; GAFM
-            </button>
-          </div>
+      <section id="welcome" className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#fdfbf7] via-white to-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
+        {/* Subtle decorative background watermark */}
+        <div className="absolute inset-0 pointer-events-none flex items-center justify-center opacity-[0.03]">
+          <img src="/logo.png" alt="" className="w-[600px] h-[600px] object-contain" />
         </div>
 
-        {/* Tab 1: Bachelors Top-Up */}
-        {activeTab === "bachelors" && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-in">
-            {bachelors.map((b, idx) => (
-              <div
-                key={idx}
-                className="bg-white rounded-2xl p-6 border border-slate-200 shadow-card hover:shadow-cardHover transition-all flex flex-col justify-between group"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-sliit-orange/10 text-sliit-orange">
-                      {b.credits}
-                    </span>
-                    <span className="text-xs text-slate-500 font-semibold">{b.duration}</span>
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-sliit-navy transition-colors">
-                    {b.title}
-                  </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{b.desc}</p>
-                  <div className="text-[11px] text-slate-500 font-medium">
-                    <span className="font-bold text-slate-700">Delivery:</span> {b.mode}
-                  </div>
-                </div>
+        <div className="relative max-w-4xl mx-auto text-center space-y-10 sm:space-y-12">
+          {/* Elegant Framed Institutional Emblem */}
+          <div className="inline-block relative p-6 sm:p-8 bg-white/80 backdrop-blur-xs rounded-2xl shadow-sm border border-[#e2d9cc]/60">
+            {/* Traditional Corner Accents matching luxury heritage emblem */}
+            <span className="absolute -top-1.5 -left-1.5 w-4 h-4 border-t-2 border-l-2 border-sliit-orange/70" />
+            <span className="absolute -top-1.5 -right-1.5 w-4 h-4 border-t-2 border-r-2 border-sliit-orange/70" />
+            <span className="absolute -bottom-1.5 -left-1.5 w-4 h-4 border-b-2 border-l-2 border-sliit-orange/70" />
+            <span className="absolute -bottom-1.5 -right-1.5 w-4 h-4 border-b-2 border-r-2 border-sliit-orange/70" />
 
-                <div className="pt-5 mt-4 border-t border-slate-100 flex items-center justify-between">
-                  <Link
-                    href="/programmes#bachelors"
-                    className="text-xs font-bold text-sliit-navy hover:text-sliit-orange transition-colors flex items-center gap-1"
-                  >
-                    <span>View Curriculum</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </Link>
-
-                  <a
-                    href={`https://wa.me/94741623123?text=Hello%20Global%20Stanford%20Campus%2C%20I%20would%20like%20to%20inquire%20about%20${encodeURIComponent(
-                      b.inquiry
-                    )}.`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-4 py-2 rounded-xl bg-sliit-orange hover:bg-sliit-orange-600 text-white font-bold text-xs shadow-sm transition-all"
-                  >
-                    Apply on WhatsApp
-                  </a>
-                </div>
+            <div className="flex flex-col items-center gap-3">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden p-2 bg-[#09172f] ring-4 ring-sliit-orange/20 shadow-lg">
+                <img src="/logo.png" alt="Global Stanford Campus Crest" className="w-full h-full object-contain" />
               </div>
-            ))}
-          </div>
-        )}
-
-        {/* Tab 2: 24 Diplomas */}
-        {activeTab === "diplomas" && (
-          <div className="space-y-6 animate-fade-in">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {diplomas.map((d, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs hover:border-sliit-navy hover:shadow-card transition-all flex flex-col justify-between"
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-black uppercase text-slate-400">{d.field}</span>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">
-                        {d.credits}
-                      </span>
-                    </div>
-                    <h4 className="font-bold text-sm text-slate-900 leading-snug">{d.name}</h4>
-                    <p className="text-[11px] text-slate-500 font-medium">Duration: {d.duration}</p>
-                  </div>
-
-                  <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between">
-                    <Link
-                      href="/programmes#diplomas"
-                      className="text-[11px] font-bold text-sliit-navy hover:underline"
-                    >
-                      Syllabus
-                    </Link>
-                    <a
-                      href={`https://wa.me/94741623123?text=Hello%20Global%20Stanford%20Campus%2C%20I%20would%20like%20to%20inquire%20about%20${encodeURIComponent(
-                        d.name
-                      )}.`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold"
-                    >
-                      Inquire
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="text-center pt-2">
-              <Link
-                href="/programmes#diplomas"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-sliit-navy text-white text-xs font-bold hover:bg-[#0f264d] transition-colors"
-              >
-                <span>View Full List of All 24 Diplomas</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              <div className="space-y-0.5 pt-1">
+                <h3 className="text-sm sm:text-base font-black tracking-[0.25em] text-[#09172f] uppercase">
+                  GLOBAL STANFORD CAMPUS
+                </h3>
+                <p className="text-[11px] sm:text-xs font-serif italic text-sliit-orange tracking-wide">
+                  Higher Education Since 2007 • UGC Recognised Pathways
+                </p>
+              </div>
             </div>
           </div>
-        )}
 
-        {/* Tab 3: Higher Diplomas */}
-        {activeTab === "higher" && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-in">
-            {higherDiplomas.map((h, idx) => (
-              <div
-                key={idx}
-                className="bg-white rounded-2xl p-6 border border-slate-200 shadow-card hover:shadow-cardHover transition-all flex flex-col justify-between"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-slate-100 text-slate-700">
-                      {h.credits}
-                    </span>
-                    <span className="text-xs text-slate-500 font-semibold">{h.duration}</span>
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-900">{h.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Advanced 60-credit framework serving as the intermediate foundation leading directly into final-year Bachelor&apos;s degrees.
-                  </p>
-                  <div className="text-[11px] text-sliit-orange font-bold flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>Progression: {h.path}</span>
-                  </div>
-                </div>
-
-                <div className="pt-5 mt-4 border-t border-slate-100 flex items-center justify-between">
-                  <Link
-                    href="/programmes#higher-diplomas"
-                    className="text-xs font-bold text-sliit-navy hover:underline"
-                  >
-                    View Modules
-                  </Link>
-                  <a
-                    href={`https://wa.me/94741623123?text=Hello%20Global%20Stanford%20Campus%2C%20I%20would%20like%20to%20inquire%20about%20${encodeURIComponent(
-                      h.title
-                    )}.`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-4 py-2 rounded-xl bg-sliit-orange hover:bg-sliit-orange-600 text-white font-bold text-xs"
-                  >
-                    Apply Now
-                  </a>
-                </div>
-              </div>
-            ))}
+          {/* Section Header */}
+          <div className="space-y-4">
+            <span className="inline-block text-[11px] sm:text-xs font-black uppercase tracking-[0.25em] text-sliit-orange">
+              Premier Higher Education Sanctuary
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-slate-900 tracking-tight leading-[1.2] font-normal">
+              Welcome to Global Stanford Campus
+            </h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-transparent via-sliit-orange to-transparent mx-auto rounded-full mt-3" />
           </div>
-        )}
 
-        {/* Tab 4: Postgraduate (M.Ed & MBA) */}
-        {activeTab === "postgrad" && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-in">
-            {postgradPrograms.map((p, idx) => (
-              <div
-                key={idx}
-                className="bg-white rounded-2xl p-6 border border-slate-200 shadow-card hover:shadow-cardHover transition-all flex flex-col justify-between"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-sliit-navy/10 text-sliit-navy font-bold">
-                      {p.badge} • {p.credits}
-                    </span>
-                    <span className="text-xs text-slate-500 font-semibold">{p.duration}</span>
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-900">{p.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{p.desc}</p>
-                </div>
-
-                <div className="pt-5 mt-4 border-t border-slate-100 flex items-center justify-between">
-                  <Link
-                    href="/programmes#postgraduate"
-                    className="text-xs font-bold text-sliit-navy hover:underline"
-                  >
-                    Curriculum &amp; Admission
-                  </Link>
-                  <a
-                    href={`https://wa.me/94741623123?text=Hello%20Global%20Stanford%20Campus%2C%20I%20would%20like%20to%20inquire%20about%20${encodeURIComponent(
-                      p.title
-                    )}.`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-4 py-2 rounded-xl bg-sliit-orange hover:bg-sliit-orange-600 text-white font-bold text-xs"
-                  >
-                    Apply Now
-                  </a>
-                </div>
-              </div>
-            ))}
+          {/* Three Narrative Paragraphs */}
+          <div className="space-y-6 text-slate-600 font-normal text-sm sm:text-base leading-relaxed sm:leading-loose text-center sm:text-justify max-w-3xl mx-auto">
+            <p>
+              Step into an academic sanctuary where global educational standards meet the aspirations of tomorrow’s leaders. With a growing presence across Sri Lanka—including our modern learning centers in Kandy, Kelaniya, Matara, Ampara, and Badulla—Global Stanford Campus is a premier higher education institution dedicated to empowering students with internationally recognized qualifications and practical industry excellence.
+            </p>
+            <p>
+              Our campus environment is thoughtfully designed to foster intellectual curiosity, innovation, and personal growth. Offering modern lecture halls, well-equipped learning facilities, and a supportive academic atmosphere, every detail—from our industry-aligned diploma and degree pathways to our experienced panel of lecturers—is crafted to guide ambitious learners toward global career success.
+            </p>
+            <p>
+              At Global Stanford Campus, our dedicated team is committed to nurturing your potential with personalized mentorship and genuine care. Whether you are taking your first step into higher education after school or advancing your professional qualifications, you will be welcomed into a vibrant learning community that inspires confidence, excellence, and lifelong achievement.
+            </p>
           </div>
-        )}
 
-        {/* Tab 5: PhD Research */}
-        {activeTab === "phd" && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-in">
-            {doctoralPrograms.map((d, idx) => (
-              <div
-                key={idx}
-                className="bg-white rounded-2xl p-6 border border-slate-200 shadow-card hover:shadow-cardHover transition-all flex flex-col justify-between"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-sliit-orange/10 text-sliit-orange">
-                      Doctoral Degree • {d.credits}
-                    </span>
-                    <span className="text-xs text-slate-500 font-semibold">{d.duration}</span>
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-900">{d.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{d.desc}</p>
-                </div>
+          {/* Action CTAs */}
+          <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/programmes"
+              className="px-7 py-3.5 rounded-xl bg-sliit-orange hover:bg-sliit-orange-600 text-white font-bold text-xs sm:text-sm tracking-wide shadow-md shadow-sliit-orange/20 transition-all hover:scale-105 flex items-center gap-2"
+            >
+              <span>Explore Academic Programmes</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
 
-                <div className="pt-5 mt-4 border-t border-slate-100 flex items-center justify-between">
-                  <Link
-                    href="/programmes#doctorates"
-                    className="text-xs font-bold text-sliit-navy hover:underline"
-                  >
-                    Research Guidelines
-                  </Link>
-                  <a
-                    href={`https://wa.me/94741623123?text=Hello%20Global%20Stanford%20Campus%2C%20I%20would%20like%20to%20inquire%20about%20${encodeURIComponent(
-                      d.title
-                    )}.`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-4 py-2 rounded-xl bg-sliit-orange hover:bg-sliit-orange-600 text-white font-bold text-xs"
-                  >
-                    Submit Proposal
-                  </a>
-                </div>
-              </div>
-            ))}
+            <Link
+              href="/branches"
+              className="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs sm:text-sm border border-slate-200 shadow-sm transition-all flex items-center gap-2"
+            >
+              <MapPin className="w-4 h-4 text-sliit-orange" />
+              <span>Visit Our Regional Campuses</span>
+            </Link>
           </div>
-        )}
-
-        {/* Tab 6: FinTech & GAFM */}
-        {activeTab === "fintech" && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 animate-fade-in">
-            {fintechPrograms.map((f, idx) => (
-              <div
-                key={idx}
-                className="bg-white rounded-2xl p-6 border border-slate-200 shadow-card hover:shadow-cardHover transition-all flex flex-col justify-between"
-              >
-                <div className="space-y-3">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-sliit-orange">
-                    {f.partner}
-                  </span>
-                  <h3 className="text-base font-bold text-slate-900 leading-snug">{f.title}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{f.desc}</p>
-                  <p className="text-[11px] text-slate-500 font-semibold">📍 {f.venue}</p>
-                </div>
-
-                <div className="pt-4 mt-4 border-t border-slate-100">
-                  <Link
-                    href="/certifications"
-                    className="w-full py-2.5 rounded-xl bg-sliit-navy hover:bg-[#0f264d] text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
-                  >
-                    <span>View Certification Details</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Tab 7: Real-time Live Courses from Admin Panel */}
-        {activeTab === "live-courses" && courses && courses.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-in">
-            {courses.map((c) => (
-              <div
-                key={c.id}
-                className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-cardHover transition-all flex flex-col justify-between space-y-4"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-sliit-orange/10 text-sliit-orange">
-                      {c.stream || c.category || "Programme"}
-                    </span>
-                    {c.fee && (
-                      <span className="text-xs font-bold text-slate-900 font-mono bg-slate-100 px-2.5 py-1 rounded-lg">
-                        {c.fee}
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 leading-snug">{c.title}</h3>
-                  <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">{c.description}</p>
-                </div>
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-xs text-slate-500 font-medium flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5 text-sliit-orange" />
-                    {c.duration || "12 Months"}
-                  </span>
-                  <a
-                    href={`https://wa.me/${(info.whatsapp || "94742623123").replace(/[^0-9]/g, '')}?text=Hello%20Global%20Stanford%20Campus%2C%20I%20would%20like%20to%20enroll%20in%3A%20${encodeURIComponent(c.title)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-3.5 py-1.5 rounded-xl bg-sliit-orange hover:bg-sliit-orange-600 text-white font-bold text-xs shadow-sm transition-all"
-                  >
-                    Apply Online
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+        </div>
       </section>
 
       {/* ============================================================== */}
