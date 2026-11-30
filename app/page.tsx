@@ -40,7 +40,7 @@ export default function HomePage() {
     {
       src: "/images/convocation/grad_stage_hall.jpg",
       tag: "Main Stage Honours",
-      title: "Global Stanford Campus Convocation",
+      title: "Conferment of Academic Honours",
       desc: "Distinguished academic leadership conferring undergraduate and postgraduate degrees on the grand stage.",
     },
     {
@@ -331,21 +331,24 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-14 text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sliit-orange/15 border border-sliit-orange/30 text-sliit-orange text-xs font-black uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Celebrating Academic Triumph</span>
+            <span>Premier Higher Education Sanctuary</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
-            Life, Pride & Convocations at{" "}
+            Welcome to{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-sliit-orange via-amber-300 to-sliit-orange">
               Global Stanford Campus
             </span>
           </h2>
 
-          <p className="max-w-2xl mx-auto text-slate-300 text-sm sm:text-base leading-relaxed">
-            Witness the inspiring journey of over 10,000 ambitious graduates celebrating internationally accredited qualifications and stepping boldly into global leadership.
-          </p>
-
-
+          <div className="max-w-3xl mx-auto space-y-3 text-slate-300 text-sm sm:text-base leading-relaxed text-center sm:text-justify font-normal">
+            <p>
+              Step into an academic sanctuary where global educational standards meet the aspirations of tomorrow’s leaders. With modern learning centers across Kandy, Kelaniya, Matara, Ampara, and Badulla, Global Stanford Campus is dedicated to empowering students with internationally recognized qualifications and practical industry excellence.
+            </p>
+            <p className="hidden md:block text-slate-400 text-xs sm:text-sm">
+              Our campus environment is thoughtfully designed to foster intellectual curiosity, innovation, and personal growth. Offering modern facilities and supportive academic mentorship, every pathway is crafted to guide ambitious learners toward global career success.
+            </p>
+          </div>
         </div>
 
         {/* FULL SCREEN / FULL-WIDTH CONTINUOUS ROTATING CAROUSEL (Rawmata yana widiyata) */}
@@ -401,18 +404,18 @@ export default function HomePage() {
         {/* Section Action Links */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-4">
           <Link
-            href="/convocation24"
-            className="px-6 py-3.5 rounded-xl bg-sliit-orange hover:bg-sliit-orange-600 text-white font-bold text-xs sm:text-sm tracking-wide shadow-lg shadow-sliit-orange/30 transition-all hover:scale-105 flex items-center gap-2"
+            href="/programmes"
+            className="px-7 py-3.5 rounded-xl bg-sliit-orange hover:bg-sliit-orange-600 text-white font-bold text-xs sm:text-sm tracking-wide shadow-lg shadow-sliit-orange/30 transition-all hover:scale-105 flex items-center gap-2"
           >
-            <span>Explore Convocation 2024 Gallery</span>
+            <span>Explore Academic Programmes</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
-            href="/programmes"
+            href="/branches"
             className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/20 backdrop-blur-md transition-all flex items-center gap-2"
           >
-            <GraduationCap className="w-4 h-4 text-sliit-orange" />
-            <span>Discover Academic Pathways</span>
+            <MapPin className="w-4 h-4 text-sliit-orange" />
+            <span>Visit Our Regional Campuses</span>
           </Link>
         </div>
 
