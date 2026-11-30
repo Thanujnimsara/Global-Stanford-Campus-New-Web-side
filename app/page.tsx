@@ -278,80 +278,52 @@ export default function HomePage() {
       {/* ============================================================== */}
       {/* 3. WELCOME TO GLOBAL STANFORD CAMPUS - INSTITUTIONAL SANCTUARY */}
       {/* ============================================================== */}
-      <section id="welcome" className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#fdfbf7] via-white to-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
+      <section id="welcome" className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#fbf9f4] via-[#f7f5ed] to-[#f8fafc] border-b border-slate-200/80 overflow-hidden">
         {/* Subtle decorative background watermark */}
         <div className="absolute inset-0 pointer-events-none flex items-center justify-center opacity-[0.03]">
           <img src="/logo.png" alt="" className="w-[600px] h-[600px] object-contain" />
         </div>
 
-        <div className="relative max-w-4xl mx-auto text-center space-y-10 sm:space-y-12">
-          {/* Elegant Framed Institutional Emblem */}
-          <div className="inline-block relative p-6 sm:p-8 bg-white/80 backdrop-blur-xs rounded-2xl shadow-sm border border-[#e2d9cc]/60">
-            {/* Traditional Corner Accents matching luxury heritage emblem */}
-            <span className="absolute -top-1.5 -left-1.5 w-4 h-4 border-t-2 border-l-2 border-sliit-orange/70" />
-            <span className="absolute -top-1.5 -right-1.5 w-4 h-4 border-t-2 border-r-2 border-sliit-orange/70" />
-            <span className="absolute -bottom-1.5 -left-1.5 w-4 h-4 border-b-2 border-l-2 border-sliit-orange/70" />
-            <span className="absolute -bottom-1.5 -right-1.5 w-4 h-4 border-b-2 border-r-2 border-sliit-orange/70" />
+        <div className="relative max-w-4xl mx-auto">
+          {/* Framed Royal Certificate Plaque Container */}
+          <div className="relative w-full max-w-[880px] mx-auto rounded-2xl sm:rounded-3xl shadow-2xl shadow-amber-950/10 border border-[#e2d6c2]/80 overflow-hidden bg-white">
+            {/* The Full Artwork Plaque */}
+            <img
+              src="/welcome-banner.jpg"
+              alt="Welcome to Global Stanford Campus - Premier Higher Education Sanctuary"
+              className="w-full h-auto object-contain block select-none"
+            />
 
-            <div className="flex flex-col items-center gap-4">
-              <div className="relative py-1">
-                <img
-                  src="/logo.png"
-                  alt="Global Stanford Campus Crest"
-                  className="w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 object-contain mx-auto filter drop-shadow-md transition-transform duration-300 hover:scale-105"
-                />
-              </div>
-              <div className="space-y-1 pt-1 text-center">
-                <h3 className="text-sm sm:text-base font-black tracking-[0.25em] text-[#09172f] uppercase">
-                  GLOBAL STANFORD CAMPUS
-                </h3>
-                <p className="text-[11px] sm:text-xs font-serif italic text-sliit-orange tracking-wide">
-                  Higher Education Since 2007 • UGC Recognised Pathways
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Section Header */}
-          <div className="space-y-4">
-            <span className="inline-block text-[11px] sm:text-xs font-black uppercase tracking-[0.25em] text-sliit-orange">
-              Premier Higher Education Sanctuary
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-slate-900 tracking-tight leading-[1.2] font-normal">
-              Welcome to Global Stanford Campus
-            </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-transparent via-sliit-orange to-transparent mx-auto rounded-full mt-3" />
-          </div>
-
-          {/* Three Narrative Paragraphs */}
-          <div className="space-y-6 text-slate-600 font-normal text-sm sm:text-base leading-relaxed sm:leading-loose text-center sm:text-justify max-w-3xl mx-auto">
-            <p>
-              Step into an academic sanctuary where global educational standards meet the aspirations of tomorrow’s leaders. With a growing presence across Sri Lanka—including our modern learning centers in Kandy, Kelaniya, Matara, Ampara, and Badulla—Global Stanford Campus is a premier higher education institution dedicated to empowering students with internationally recognized qualifications and practical industry excellence.
-            </p>
-            <p>
-              Our campus environment is thoughtfully designed to foster intellectual curiosity, innovation, and personal growth. Offering modern lecture halls, well-equipped learning facilities, and a supportive academic atmosphere, every detail—from our industry-aligned diploma and degree pathways to our experienced panel of lecturers—is crafted to guide ambitious learners toward global career success.
-            </p>
-            <p>
-              At Global Stanford Campus, our dedicated team is committed to nurturing your potential with personalized mentorship and genuine care. Whether you are taking your first step into higher education after school or advancing your professional qualifications, you will be welcomed into a vibrant learning community that inspires confidence, excellence, and lifelong achievement.
-            </p>
-          </div>
-
-          {/* Action CTAs */}
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
+            {/* Interactive Clickable Overlay Buttons for the artwork buttons */}
             <Link
               href="/programmes"
-              className="px-7 py-3.5 rounded-xl bg-sliit-orange hover:bg-sliit-orange-600 text-white font-bold text-xs sm:text-sm tracking-wide shadow-md shadow-sliit-orange/20 transition-all hover:scale-105 flex items-center gap-2"
-            >
-              <span>Explore Academic Programmes</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-
+              className="absolute left-[21.6%] top-[94.3%] w-[28.6%] h-[4.4%] rounded-xl transition-all duration-300 hover:ring-2 hover:ring-sliit-orange hover:bg-sliit-orange/15 cursor-pointer"
+              title="Explore Academic Programmes"
+              aria-label="Explore Academic Programmes"
+            />
             <Link
               href="/branches"
-              className="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs sm:text-sm border border-slate-200 shadow-sm transition-all flex items-center gap-2"
+              className="absolute left-[52.3%] top-[94.2%] w-[25.0%] h-[4.5%] rounded-xl transition-all duration-300 hover:ring-2 hover:ring-slate-400 hover:bg-slate-900/10 cursor-pointer"
+              title="Visit Our Regional Campuses"
+              aria-label="Visit Our Regional Campuses"
+            />
+          </div>
+
+          {/* Mobile Quick Action Buttons - for convenient single-tap access on phone screens */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4 sm:hidden">
+            <Link
+              href="/programmes"
+              className="px-6 py-3 rounded-xl bg-sliit-orange hover:bg-sliit-orange-600 text-white font-bold text-xs tracking-wide shadow-md shadow-sliit-orange/20 transition-all flex items-center gap-2"
             >
-              <MapPin className="w-4 h-4 text-sliit-orange" />
-              <span>Visit Our Regional Campuses</span>
+              <span>Explore Academic Programmes</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <Link
+              href="/branches"
+              className="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs border border-slate-200 shadow-sm transition-all flex items-center gap-2"
+            >
+              <MapPin className="w-3.5 h-3.5 text-sliit-orange" />
+              <span>Visit Regional Campuses</span>
             </Link>
           </div>
         </div>
