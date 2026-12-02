@@ -253,7 +253,7 @@ export default function HomePage() {
             {/* Typewriter Animated Headline */}
             <div className="space-y-2">
               <span className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-200 tracking-wide block font-serif italic">
-                Welcome to,
+                Welcome to the
               </span>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black text-white tracking-tight leading-tight flex items-center flex-wrap min-h-[1.25em]">
                 <span className="text-white drop-shadow-md">{typedText}</span>
@@ -344,7 +344,7 @@ export default function HomePage() {
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
-            Welcome to{" "}
+            Welcome to the{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-sliit-orange via-amber-300 to-sliit-orange">
               Global Stanford Campus
             </span>
